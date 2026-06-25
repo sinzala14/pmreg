@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Master Register — Official Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0D1F4E;--blue:#1A3C8F;--blue-m:#2A5AD4;--blue-l:#EEF3FD;
+  --gold:#E8A800;--gold-l:#FFF8E6;--white:#FFFFFF;--surface:#F5F7FC;
+  --border:#DDE4F0;--text:#0D1F4E;--muted:#6B7A99;
+  --green:#15803D;--green-l:#F0FDF4;--green-b:#BBF7D0;
+  --radius:12px;--radius-lg:18px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--surface);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6;}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:0 max(24px,calc((100% - 1140px)/2));display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#fff;letter-spacing:-0.3px;}
+.brand-icon{width:34px;height:34px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--navy);}
+.topbar-right{font-size:12px;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:6px;}
+.topbar-right i{color:var(--gold);font-size:11px;}
+
+/* STEPPER */
+.stepper-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:0 max(24px,calc((100% - 1140px)/2));}
+.stepper{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.stepper::-webkit-scrollbar{display:none;}
+.step{display:flex;align-items:center;gap:12px;padding:18px 24px 18px 0;min-width:0;flex-shrink:0;opacity:0.4;transition:opacity 0.3s;}
+.step:first-child{padding-left:0;}
+.step.active{opacity:1;}
+.step.done{opacity:0.7;}
+.step.done .step-num{background:var(--green);border-color:var(--green);color:#fff;}
+.step.active .step-num{background:var(--blue);border-color:var(--blue);color:#fff;}
+.step-connector{width:32px;height:2px;background:var(--border);flex-shrink:0;transition:background 0.3s;}
+.step-connector.done{background:var(--green);}
+.step-num{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all 0.3s;}
+.step-label{font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;}
+.step-sub{font-size:11px;color:var(--muted);white-space:nowrap;}
+.progress-bar-wrap{height:3px;background:var(--border);}
+.progress-bar-fill{height:100%;background:var(--blue-m);transition:width 0.4s cubic-bezier(.4,0,.2,1);width:25%;}
+
+/* MAIN */
+.main{padding:36px max(24px,calc((100% - 1140px)/2)) 100px;}
+.page{display:none;}
+.page.active{display:block;animation:fadeUp 0.28s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* WELCOME */
+.welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+@media(max-width:720px){.welcome-grid{grid-template-columns:1fr;}}
+.hero-card{background:linear-gradient(140deg,var(--navy) 0%,var(--blue) 100%);border-radius:var(--radius-lg);padding:40px 36px;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(232,168,0,0.18) 0%,transparent 70%);}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(232,168,0,0.15);border:1px solid rgba(232,168,0,0.35);border-radius:20px;padding:5px 13px;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;position:relative;z-index:1;}
+.hero-card h1{font-size:clamp(28px,4vw,38px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;position:relative;z-index:1;}
+.hero-card h1 em{font-style:normal;color:var(--gold);}
+.hero-card p{font-size:14px;color:rgba(255,255,255,0.58);line-height:1.7;margin-bottom:28px;position:relative;z-index:1;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;}
+.h-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:7px 11px;font-size:12px;color:rgba(255,255,255,0.7);font-weight:500;}
+.h-chip i{font-size:11px;color:var(--gold);}
+.welcome-side{display:flex;flex-direction:column;gap:16px;}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;}
+.info-card-title{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.info-card-title i{color:var(--blue-m);font-size:15px;}
+.steps-list{display:flex;flex-direction:column;gap:10px;}
+.step-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--radius);background:var(--surface);}
+.step-num-sm{width:26px;height:26px;border-radius:50%;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--blue);flex-shrink:0;}
+.step-item-label{font-size:13px;font-weight:600;color:var(--text);}
+.step-item-sub{font-size:12px;color:var(--muted);}
+.notice-box{background:var(--blue-l);border:1px solid var(--border);border-left:3px solid var(--blue-m);border-radius:var(--radius);padding:14px 16px;font-size:13px;color:var(--blue);display:flex;gap:10px;align-items:flex-start;}
+.notice-box i{flex-shrink:0;margin-top:2px;font-size:14px;}
+
+/* FORM GRID */
+.form-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;}
+@media(max-width:900px){.form-grid{grid-template-columns:1fr;}}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px;}
+.card:last-child{margin-bottom:0;}
+.card-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--border);background:var(--blue-l);}
+.card-icon{width:36px;height:36px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0;}
+.card-title{font-size:14px;font-weight:700;color:var(--navy);}
+.card-body{padding:22px;}
+
+/* FIELDS */
+.field{margin-bottom:16px;}
+.field:last-child{margin-bottom:0;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.field-row{grid-template-columns:1fr;}}
+label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text);margin-bottom:6px;}
+label i{color:var(--blue-m);font-size:11px;}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:var(--white);transition:border-color 0.2s,box-shadow 0.2s;outline:none;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,60,143,0.1);}
+textarea{resize:vertical;min-height:88px;line-height:1.55;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer;}
+
+/* PAGE HEADER */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.page-header h2{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-0.4px;}
+.page-header p{font-size:13px;color:var(--muted);margin-top:3px;}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted);display:flex;align-items:center;gap:7px;margin-bottom:14px;}
+.section-label i{color:var(--blue-m);font-size:13px;}
+
+/* PLANS */
+.plan-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.plan-card{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--white);border:2px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:all 0.2s;position:relative;}
+.plan-card:hover{border-color:#aac0e8;}
+.plan-card.selected{border-color:var(--blue);background:var(--blue-l);}
+.plan-badge-popular{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;padding:3px 10px;border-radius:20px;white-space:nowrap;}
+.plan-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;}
+.plan-card.selected .plan-radio{border-color:var(--blue);background:var(--blue);}
+.plan-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transition:opacity 0.2s;}
+.plan-card.selected .plan-radio::after{opacity:1;}
+.plan-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.plan-icon-std{background:#EFF6FF;color:#2563EB;}
+.plan-icon-pro{background:var(--blue-l);color:var(--blue);}
+.plan-icon-corp{background:#FFF8E6;color:var(--gold);}
+.plan-info{flex:1;min-width:0;}
+.plan-name{font-size:14px;font-weight:700;color:var(--text);}
+.plan-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.plan-price{text-align:right;flex-shrink:0;}
+.plan-amount{font-size:18px;font-weight:800;color:var(--blue);}
+.plan-once{font-size:10px;color:var(--muted);margin-top:1px;}
+
+/* PAYMENT METHODS */
+.method-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+.method-tab{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;background:var(--white);transition:all 0.2s;}
+.method-tab i{font-size:20px;transition:color 0.2s;}
+.method-tab:hover{border-color:#aac0e8;color:var(--blue);}
+.method-tab.active{border-color:var(--blue);color:var(--blue);background:var(--blue-l);}
+
+/* SUMMARY SIDEBAR */
+.summary-box{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;position:sticky;top:76px;}
+.summary-head{background:var(--navy);padding:16px 20px;display:flex;align-items:center;gap:10px;}
+.summary-head-title{font-size:14px;font-weight:700;color:#fff;}
+.summary-head i{color:var(--gold);font-size:16px;}
+.summary-body{padding:18px 20px;}
+.summary-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px;}
+.summary-line strong{color:var(--text);font-weight:600;}
+.summary-total{display:flex;justify-content:space-between;padding-top:12px;margin-top:4px;border-top:1px solid var(--border);font-size:18px;font-weight:800;color:var(--navy);}
+.summary-total span:last-child{color:var(--blue);}
+.security-note{margin-top:14px;padding:11px 14px;background:var(--green-l);border:1px solid var(--green-b);border-radius:var(--radius);font-size:12px;color:var(--green);display:flex;gap:8px;align-items:flex-start;}
+.security-note i{flex-shrink:0;margin-top:1px;}
+
+/* RECEIPT */
+.receipt-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;}
+@media(max-width:800px){.receipt-layout{grid-template-columns:1fr;}}
+.success-banner{background:var(--green-l);border:1px solid var(--green-b);border-radius:var(--radius-lg);padding:18px 22px;display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;}
+.success-banner i{color:var(--green);font-size:20px;flex-shrink:0;margin-top:2px;}
+.success-banner strong{display:block;font-size:15px;color:var(--green);margin-bottom:3px;}
+.success-banner p{font-size:13px;color:#166534;}
+.receipt-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.receipt-top{background:var(--navy);padding:22px 24px 20px;display:flex;justify-content:space-between;align-items:flex-start;}
+.receipt-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:#fff;}
+.receipt-brand-icon{width:32px;height:32px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--navy);}
+.paid-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:5px 12px;border-radius:20px;}
+.ref-strip{background:var(--gold);margin:0 20px;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;}
+.ref-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--navy);opacity:0.6;margin-bottom:3px;}
+.ref-num{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-0.3px;}
+.r-rows{padding:18px 24px 0;}
+.r-row{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);}
+.r-row:last-child{border-bottom:none;}
+.r-key{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:var(--muted);}
+.r-key i{font-size:12px;}
+.r-val{font-size:13px;font-weight:600;color:var(--text);text-align:right;max-width:55%;}
+.amount-strip{margin:16px 24px;background:var(--green-l);border:1px solid var(--green-b);border-radius:var(--radius);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+.amt-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--green);margin-bottom:4px;}
+.amt-val{font-size:26px;font-weight:800;color:var(--green);}
+.qr-area{display:flex;flex-direction:column;align-items:center;padding:18px 24px 22px;border-top:1px dashed var(--border);gap:8px;}
+.qr-area p{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:0.4px;}
+#qr-code canvas,#qr-code img{border-radius:10px;}
+.action-box{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;position:sticky;top:76px;}
+.action-box h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.action-box h3 i{color:var(--blue-m);}
+.action-list{display:flex;flex-direction:column;gap:8px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius);font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;border:none;transition:all 0.18s;white-space:nowrap;}
+.btn i{font-size:15px;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--navy);}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:#d49800;}
+.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--border);}
+.btn-outline:hover{background:var(--blue-l);border-color:var(--blue);}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);width:100%;}
+.btn-ghost:hover{background:var(--border);}
+
+/* CTA BAR */
+.cta-bar{background:var(--white);border-top:1px solid var(--border);padding:14px max(24px,calc((100% - 1140px)/2));display:flex;align-items:center;gap:12px;position:sticky;bottom:0;z-index:50;box-shadow:0 -4px 20px rgba(13,31,78,0.07);}
+.cta-bar-info{flex:1;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.cta-bar-info i{color:var(--blue-m);font-size:13px;}
+@media(max-width:640px){.cta-bar-info{display:none;}.btn{padding:13px 16px;font-size:13px;}.main{padding:24px 16px 100px;}}
+
+/* BANK INFO BOX */
+.bank-info{background:var(--surface);border-radius:var(--radius);padding:16px;font-size:13px;line-height:2;color:var(--text);}
+.bank-info strong{display:block;margin-bottom:8px;color:var(--navy);font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    Master Register
+  </div>
+  <div class="topbar-right">
+    <i class="fa-solid fa-lock"></i> Secure &amp; Encrypted
+  </div>
+</div>
+
+<div class="stepper-wrap">
+  <div class="stepper">
+    <div class="step active" id="step-1">
+      <div class="step-num" id="snum-1">1</div>
+      <div class="step-info"><div class="step-label">Welcome</div><div class="step-sub">Overview</div></div>
+    </div>
+    <div class="step-connector" id="conn-1"></div>
+    <div class="step" id="step-2">
+      <div class="step-num" id="snum-2">2</div>
+      <div class="step-info"><div class="step-label">Your Details</div><div class="step-sub">Personal info</div></div>
+    </div>
+    <div class="step-connector" id="conn-2"></div>
+    <div class="step" id="step-3">
+      <div class="step-num" id="snum-3">3</div>
+      <div class="step-info"><div class="step-label">Payment</div><div class="step-sub">Plan &amp; method</div></div>
+    </div>
+    <div class="step-connector" id="conn-3"></div>
+    <div class="step" id="step-4">
+      <div class="step-num" id="snum-4">4</div>
+      <div class="step-info"><div class="step-label">Receipt</div><div class="step-sub">Confirmation</div></div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+</div>
+
+<div class="main">
+
+  <!-- PAGE 1: WELCOME -->
+  <div class="page active" id="page-1">
+    <div class="welcome-grid">
+      <div class="hero-card">
+        <div class="hero-badge"><i class="fa-solid fa-star" style="font-size:9px;"></i> Official Registration</div>
+        <h1>Register with<br><em>confidence.</em></h1>
+        <p>Complete your registration in four simple steps. Your data is encrypted and your receipt is QR-verified.</p>
+        <div class="hero-chips">
+          <div class="h-chip"><i class="fa-solid fa-lock"></i> Encrypted</div>
+          <div class="h-chip"><i class="fa-regular fa-clock"></i> Under 2 min</div>
+          <div class="h-chip"><i class="fa-solid fa-qrcode"></i> QR Receipt</div>
+          <div class="h-chip"><i class="fa-solid fa-circle-check"></i> Verified</div>
+        </div>
+      </div>
+      <div class="welcome-side">
+        <div class="info-card">
+          <div class="info-card-title"><i class="fa-solid fa-list-check"></i> How it works</div>
+          <div class="steps-list">
+            <div class="step-item"><div class="step-num-sm">1</div><div><div class="step-item-label">Enter your details</div><div class="step-item-sub">Name, ID number, contact &amp; address</div></div></div>
+            <div class="step-item"><div class="step-num-sm">2</div><div><div class="step-item-label">Choose a plan</div><div class="step-item-sub">Standard, Professional or Corporate</div></div></div>
+            <div class="step-item"><div class="step-num-sm">3</div><div><div class="step-item-label">Pay securely</div><div class="step-item-sub">Card, mobile money or bank transfer</div></div></div>
+            <div class="step-item"><div class="step-num-sm">4</div><div><div class="step-item-label">Get your receipt</div><div class="step-item-sub">QR-verified confirmation instantly</div></div></div>
+          </div>
+        </div>
+        <div class="notice-box">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Have your <strong>national ID or passport</strong> ready. Payment can be made by card, mobile money (MTN / Airtel), or bank transfer.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: DETAILS -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <div><h2>Your Details</h2><p>Fill in your personal and contact information accurately.</p></div>
+    </div>
+    <div class="form-grid">
+      <div>
+        <div class="section-label"><i class="fa-solid fa-id-card"></i> Identity</div>
+        <div class="card">
+          <div class="card-head"><div class="card-icon"><i class="fa-solid fa-id-card"></i></div><div class="card-title">Official Identification</div></div>
+          <div class="card-body">
+            <div class="field-row">
+              <div class="field"><label><i class="fa-solid fa-user"></i> First Name</label><input type="text" id="fname" placeholder="Given name"/></div>
+              <div class="field"><label><i class="fa-solid fa-user"></i> Last Name</label><input type="text" id="lname" placeholder="Family name"/></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label><i class="fa-regular fa-calendar"></i> Date of Birth</label><input type="date" id="dob"/></div>
+              <div class="field"><label><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                <select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label><i class="fa-solid fa-fingerprint"></i> NRC / Passport No.</label><input type="text" id="idnum" placeholder="e.g. 123456/67/1"/></div>
+              <div class="field"><label><i class="fa-solid fa-globe"></i> Nationality</label><input type="text" id="nationality" placeholder="e.g. Zambian"/></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:8px;"><i class="fa-solid fa-address-book"></i> Contact &amp; Address</div>
+        <div class="card">
+          <div class="card-head"><div class="card-icon"><i class="fa-solid fa-address-book"></i></div><div class="card-title">Contact Information</div></div>
+          <div class="card-body">
+            <div class="field-row">
+              <div class="field"><label><i class="fa-solid fa-envelope"></i> Email Address</label><input type="email" id="email" placeholder="you@example.com"/></div>
+              <div class="field"><label><i class="fa-solid fa-phone"></i> Phone Number</label><input type="tel" id="phone" placeholder="+260 9XX XXX XXX"/></div>
+            </div>
+            <div class="field"><label><i class="fa-solid fa-location-dot"></i> Residential Address</label><textarea id="address" placeholder="Street, area, town or city"></textarea></div>
+            <div class="field-row">
+              <div class="field"><label><i class="fa-solid fa-map"></i> Province</label>
+                <select id="province"><option value="">Select province</option><option>Copperbelt</option><option>Lusaka</option><option>Northern</option><option>Eastern</option><option>Southern</option><option>Western</option><option>Central</option><option>North-Western</option><option>Luapula</option><option>Muchinga</option></select>
+              </div>
+              <div class="field"><label><i class="fa-solid fa-phone-volume"></i> Emergency Contact</label><input type="tel" id="emergency" placeholder="+260 9XX XXX XXX"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="summary-box">
+          <div class="summary-head"><i class="fa-solid fa-circle-info"></i><div class="summary-head-title">What you'll need</div></div>
+          <div class="summary-body" style="padding-top:16px;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;"><i class="fa-solid fa-id-card" style="color:var(--blue-m);margin-top:2px;font-size:14px;flex-shrink:0;"></i><span>Valid <strong>NRC or passport</strong> for your ID number</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;"><i class="fa-solid fa-envelope" style="color:var(--blue-m);margin-top:2px;font-size:14px;flex-shrink:0;"></i><span>Your <strong>active email</strong> — receipt goes here</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;"><i class="fa-solid fa-phone" style="color:var(--blue-m);margin-top:2px;font-size:14px;flex-shrink:0;"></i><span>A <strong>reachable phone number</strong> for verification</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;"><i class="fa-solid fa-location-dot" style="color:var(--blue-m);margin-top:2px;font-size:14px;flex-shrink:0;"></i><span>Your <strong>current residential address</strong> and province</span></div>
+            </div>
+            <div class="security-note" style="margin-top:16px;"><i class="fa-solid fa-shield-halved"></i>All your data is encrypted in transit and stored securely.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: PAYMENT -->
+  <div class="page" id="page-3">
+    <div class="page-header"><div><h2>Payment</h2><p>Choose your plan and complete payment to finish registration.</p></div></div>
+    <div class="form-grid">
+      <div>
+        <div class="section-label"><i class="fa-solid fa-layer-group"></i> Choose a Plan</div>
+        <div class="plan-cards">
+          <div class="plan-card" onclick="selectPlan(this,'Standard',150)">
+            <div class="plan-radio"></div>
+            <div class="plan-icon plan-icon-std"><i class="fa-solid fa-certificate"></i></div>
+            <div class="plan-info"><div class="plan-name">Standard</div><div class="plan-desc">Basic registration. Certificate included.</div></div>
+            <div class="plan-price"><div class="plan-amount">K150</div><div class="plan-once">once off</div></div>
+          </div>
+          <div class="plan-card selected" onclick="selectPlan(this,'Professional',350)">
+            <div class="plan-badge-popular">Most Popular</div>
+            <div class="plan-radio"></div>
+            <div class="plan-icon plan-icon-pro"><i class="fa-solid fa-id-badge"></i></div>
+            <div class="plan-info"><div class="plan-name">Professional</div><div class="plan-desc">Priority processing + digital ID card.</div></div>
+            <div class="plan-price"><div class="plan-amount">K350</div><div class="plan-once">once off</div></div>
+          </div>
+          <div class="plan-card" onclick="selectPlan(this,'Corporate',800)">
+            <div class="plan-radio"></div>
+            <div class="plan-icon plan-icon-corp"><i class="fa-solid fa-building"></i></div>
+            <div class="plan-info"><div class="plan-name">Corporate</div><div class="plan-desc">Up to 5 sub-accounts + bulk certificates.</div></div>
+            <div class="plan-price"><div class="plan-amount">K800</div><div class="plan-once">once off</div></div>
+          </div>
+        </div>
+
+        <div class="section-label"><i class="fa-solid fa-credit-card"></i> Payment Method</div>
+        <div class="method-tabs">
+          <div class="method-tab active" onclick="switchMethod(this,'card')"><i class="fa-solid fa-credit-card"></i>Card</div>
+          <div class="method-tab" onclick="switchMethod(this,'mobile')"><i class="fa-solid fa-mobile-screen-button"></i>Mobile</div>
+          <div class="method-tab" onclick="switchMethod(this,'bank')"><i class="fa-solid fa-building-columns"></i>Bank</div>
+        </div>
+
+        <div id="method-card" class="card">
+          <div class="card-head"><div class="card-icon"><i class="fa-solid fa-credit-card"></i></div><div class="card-title">Card Details</div></div>
+          <div class="card-body">
+            <div class="field"><label><i class="fa-solid fa-user"></i> Cardholder Name</label><input type="text" placeholder="Name as it appears on card"/></div>
+            <div class="field"><label><i class="fa-solid fa-credit-card"></i> Card Number</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/></div>
+            <div class="field-row">
+              <div class="field"><label><i class="fa-regular fa-calendar"></i> Expiry</label><input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExpiry(this)"/></div>
+              <div class="field"><label><i class="fa-solid fa-lock"></i> CVV</label><input type="text" placeholder="•••" maxlength="4"/></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="method-mobile" class="card" style="display:none;">
+          <div class="card-head"><div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="card-title">Mobile Money</div></div>
+          <div class="card-body">
+            <div class="field"><label><i class="fa-solid fa-sim-card"></i> Network</label>
+              <select><option value="">Select network</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Zamtel Kwacha</option></select>
+            </div>
+            <div class="field"><label><i class="fa-solid fa-phone"></i> Mobile Number</label><input type="tel" placeholder="+260 9XX XXX XXX"/></div>
+          </div>
+        </div>
+
+        <div id="method-bank" class="card" style="display:none;">
+          <div class="card-head"><div class="card-icon"><i class="fa-solid fa-building-columns"></i></div><div class="card-title">Bank Transfer</div></div>
+          <div class="card-body">
+            <div class="bank-info">
+              <strong>Transfer funds to:</strong>
+              <div><span style="color:var(--muted);">Bank:</span> <strong>Zanaco</strong></div>
+              <div><span style="color:var(--muted);">Account Name:</span> <strong>Master Register Ltd</strong></div>
+              <div><span style="color:var(--muted);">Account No:</span> <strong>1234567890</strong></div>
+              <div><span style="color:var(--muted);">Branch:</span> <strong>Cairo Road, Lusaka</strong></div>
+              <div><span style="color:var(--muted);">Reference:</span> <strong id="bank-ref">MR-XXXXXX</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="summary-box">
+          <div class="summary-head"><i class="fa-solid fa-receipt"></i><div class="summary-head-title">Order Summary</div></div>
+          <div class="summary-body">
+            <div class="summary-line"><span>Plan</span><strong id="sum-plan">Professional</strong></div>
+            <div class="summary-line"><span>Base fee</span><strong id="sum-base">K350.00</strong></div>
+            <div class="summary-line"><span>Processing fee</span><strong>K15.00</strong></div>
+            <div class="summary-line"><span>VAT (16%)</span><strong id="sum-vat">K56.00</strong></div>
+            <div class="summary-total"><span>Total</span><span id="sum-total">K421.00</span></div>
+            <div class="security-note" style="margin-top:16px;"><i class="fa-solid fa-shield-halved"></i>Your payment is protected by 256-bit SSL encryption.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: RECEIPT -->
+  <div class="page" id="page-4">
+    <div class="success-banner">
+      <i class="fa-solid fa-circle-check"></i>
+      <div><strong>Registration confirmed!</strong><p>Your reference number and receipt have been sent to your email. Keep this for your records.</p></div>
+    </div>
+    <div class="receipt-layout">
+      <div class="receipt-card">
+        <div class="receipt-top">
+          <div class="receipt-brand"><div class="receipt-brand-icon"><i class="fa-solid fa-shield-halved"></i></div>Master Register</div>
+          <div class="paid-badge">Paid</div>
+        </div>
+        <div class="ref-strip">
+          <div><div class="ref-label">Reference Number</div><div class="ref-num" id="rec-refnum">MR-2026-00000</div></div>
+          <i class="fa-solid fa-file-invoice" style="font-size:22px;color:var(--navy);opacity:0.4;"></i>
+        </div>
+        <div class="r-rows">
+          <div class="r-row"><div class="r-key"><i class="fa-solid fa-user"></i> Full Name</div><div class="r-val" id="rec-name">—</div></div>
+          <div class="r-row"><div class="r-key"><i class="fa-solid fa-id-card"></i> ID Number</div><div class="r-val" id="rec-id">—</div></div>
+          <div class="r-row"><div class="r-key"><i class="fa-solid fa-envelope"></i> Email</div><div class="r-val" id="rec-email">—</div></div>
+          <div class="r-row"><div class="r-key"><i class="fa-solid fa-phone"></i> Phone</div><div class="r-val" id="rec-phone">—</div></div>
+          <div class="r-row"><div class="r-key"><i class="fa-solid fa-layer-group"></i> Plan</div><div class="r-val" id="rec-plan">—</div></div>
+          <div class="r-row"><div class="r-key"><i class="fa-regular fa-calendar"></i> Date Issued</div><div class="r-val" id="rec-date">—</div></div>
+        </div>
+        <div class="amount-strip">
+          <div><div class="amt-label">Amount Paid</div><div class="amt-val" id="rec-amount">—</div></div>
+          <i class="fa-solid fa-circle-check" style="font-size:28px;color:var(--green);"></i>
+        </div>
+        <div class="qr-area">
+          <div id="qr-code"></div>
+          <p>Scan to verify this receipt online</p>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Actions</h3>
+        <div class="action-list">
+          <button class="btn btn-primary" style="width:100%;" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Receipt</button>
+          <button class="btn btn-outline" style="width:100%;" onclick="window.print()"><i class="fa-solid fa-download"></i> Save as PDF</button>
+          <button class="btn btn-ghost" onclick="startOver()"><i class="fa-solid fa-rotate-left"></i> Register Another</button>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            <div style="display:flex;gap:7px;margin-bottom:6px;"><i class="fa-solid fa-envelope" style="color:var(--blue-m);margin-top:2px;flex-shrink:0;"></i>A copy has been sent to your email.</div>
+            <div style="display:flex;gap:7px;margin-bottom:6px;"><i class="fa-solid fa-clock" style="color:var(--blue-m);margin-top:2px;flex-shrink:0;"></i>Processing takes 1–2 business days.</div>
+            <div style="display:flex;gap:7px;"><i class="fa-solid fa-headset" style="color:var(--blue-m);margin-top:2px;flex-shrink:0;"></i>support@masterregister.zm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-bar" id="cta-bar"></div>
+
+<script>
+let currentStep=1;
+let selectedPlan={name:'Professional',base:350};
+
+const ctaBars={
+  1:`<div class="cta-bar-info"><i class="fa-solid fa-circle-info"></i> Ready? Takes under 2 minutes.</div><button class="btn btn-gold" onclick="goTo(2)"><i class="fa-solid fa-arrow-right"></i> Begin Registration</button>`,
+  2:`<div class="cta-bar-info"><i class="fa-solid fa-lock"></i> Your data is encrypted.</div><button class="btn btn-outline" onclick="goTo(1)"><i class="fa-solid fa-arrow-left"></i> Back</button><button class="btn btn-primary" onclick="goTo(3)"><i class="fa-solid fa-credit-card"></i> Continue to Payment</button>`,
+  3:`<div class="cta-bar-info"><i class="fa-solid fa-shield-halved"></i> Secure 256-bit SSL payment.</div><button class="btn btn-outline" onclick="goTo(2)"><i class="fa-solid fa-arrow-left"></i> Back</button><button class="btn btn-gold" onclick="processPayment()"><i class="fa-solid fa-lock"></i> Confirm &amp; Pay</button>`,
+  4:`<div class="cta-bar-info"><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> Registration complete! Check your email.</div><button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button><button class="btn btn-primary" onclick="startOver()"><i class="fa-solid fa-rotate-left"></i> Register Another</button>`
+};
+
+function goTo(s){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+s).classList.add('active');
+  const fills={1:'25%',2:'50%',3:'75%',4:'100%'};
+  document.getElementById('progress-fill').style.width=fills[s];
+  for(let i=1;i<=4;i++){
+    const stepEl=document.getElementById('step-'+i);
+    const numEl=document.getElementById('snum-'+i);
+    stepEl.classList.remove('active','done');
+    if(i<s){stepEl.classList.add('done');numEl.innerHTML='<i class="fa-solid fa-check" style="font-size:12px;"></i>';}
+    else numEl.textContent=i;
+    if(i===s)stepEl.classList.add('active');
+    if(i<4)document.getElementById('conn-'+i).classList.toggle('done',i<s);
+  }
+  document.getElementById('cta-bar').innerHTML=ctaBars[s];
+  window.scrollTo({top:0,behavior:'smooth'});
+  currentStep=s;
+}
+
+function selectPlan(el,name,base){
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan={name,base};
+  const vat=base*0.16,total=base+15+vat;
+  document.getElementById('sum-plan').textContent=name;
+  document.getElementById('sum-base').textContent='K'+base.toFixed(2);
+  document.getElementById('sum-vat').textContent='K'+vat.toFixed(2);
+  document.getElementById('sum-total').textContent='K'+total.toFixed(2);
+}
+
+function switchMethod(el,method){
+  document.querySelectorAll('.method-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('method-card').style.display=method==='card'?'':'none';
+  document.getElementById('method-mobile').style.display=method==='mobile'?'':'none';
+  document.getElementById('method-bank').style.display=method==='bank'?'':'none';
+}
+
+function processPayment(){
+  const fname=document.getElementById('fname').value||'Jane';
+  const lname=document.getElementById('lname').value||'Doe';
+  const email=document.getElementById('email').value||'jane@example.com';
+  const phone=document.getElementById('phone').value||'+260 977 000 000';
+  const idnum=document.getElementById('idnum').value||'000000/00/1';
+  const vat=selectedPlan.base*0.16,total=selectedPlan.base+15+vat;
+  const ref='MR-'+new Date().getFullYear()+'-'+Math.floor(10000+Math.random()*90000);
+  const date=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('rec-name').textContent=fname+' '+lname;
+  document.getElementById('rec-email').textContent=email;
+  document.getElementById('rec-phone').textContent=phone;
+  document.getElementById('rec-id').textContent=idnum;
+  document.getElementById('rec-plan').textContent=selectedPlan.name;
+  document.getElementById('rec-date').textContent=date;
+  document.getElementById('rec-amount').textContent='K'+total.toFixed(2);
+  document.getElementById('rec-refnum').textContent=ref;
+  const qrDiv=document.getElementById('qr-code');
+  qrDiv.innerHTML='';
+  new QRCode(qrDiv,{text:'REF:'+ref+'|NAME:'+fname+' '+lname+'|AMT:K'+total.toFixed(2)+'|PLAN:'+selectedPlan.name,width:140,height:140,colorDark:'#0D1F4E',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  goTo(4);
+}
+
+function startOver(){
+  document.querySelectorAll('input,textarea').forEach(e=>e.value='');
+  document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);
+  selectedPlan={name:'Professional',base:350};
+  document.querySelectorAll('.plan-card').forEach((c,i)=>c.classList.toggle('selected',i===1));
+  selectPlan(document.querySelectorAll('.plan-card')[1],'Professional',350);
+  goTo(1);
+}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').slice(0,16);el.value=v.match(/.{1,4}/g)?.join(' ')||v;}
+function fmtExpiry(el){let v=el.value.replace(/\D/g,'').slice(0,4);if(v.length>=3)v=v.slice(0,2)+' / '+v.slice(2);el.value=v;}
+
+document.getElementById('bank-ref').textContent='MR-'+Math.floor(100000+Math.random()*900000);
+goTo(1);
+
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('page-4').style.display='block';});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('.page').forEach(p=>p.style.display='');document.getElementById('page-'+currentStep).style.display='block';});
+</script>
+</body>
+</html>
